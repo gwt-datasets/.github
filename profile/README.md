@@ -1,8 +1,12 @@
 # GWT-datasets
 
-**Datasets and scenario snapshots for research on Behavior-Driven Development.**
+**Independent, containerized, and executable BDD snapshots for reproducible research.**
 
-GWT-datasets brings together **GWT-Verified** and **GWT-Light**, two datasets derived from **GivenWhenThen (GWT)**. They connect Gherkin scenarios with step definitions, related application code, and execution context to support empirical studies, test automation, and the evaluation of large language models.
+GWT-datasets brings together **GWT-Verified** and **GWT-Light**, two datasets containing independent, containerized, and executable BDD snapshots extracted from real-world open-source projects. Derived from **GivenWhenThen (GWT)**, they connect Gherkin scenarios with step definitions, related application code, and execution environments.
+
+In their current versions, **GWT-Verified contains 713 snapshots** and **GWT-Light contains 171 snapshots**.
+
+To the best of our knowledge, these are the first datasets to provide reproducible container-based environments for executing and evaluating Cucumber BDD scenarios, together with ready-to-use execution commands.
 
 ## Origin: the GivenWhenThen dataset
 
@@ -20,11 +24,11 @@ flowchart LR
     Verified -->|Diversity-oriented selection| Light["GWT-Light<br/>Reduced dataset"]
 ```
 
-| Dataset | Purpose | Main characteristics |
-| --- | --- | --- |
-| **GWT** | Provide the original collection of BDD artifacts. | Scenarios linked to feature files, step definitions, and related application code. Maintained by the original research project. |
-| **GWT-Verified** | Support studies that require execution context and validation evidence. | Curated scenario snapshots, associated BDD artifacts, execution commands, and validation records. |
-| **GWT-Light** | Reduce the cost of running experiments over GWT-Verified. | A smaller selection designed to retain diversity across repositories, languages, and BDD scenario structures. |
+| Dataset | Current snapshot count | Purpose and characteristics |
+| --- | ---: | --- |
+| **GWT** | — | Original collection of BDD scenarios linked to feature files, step definitions, and related application code. Maintained by the original research project. |
+| **GWT-Verified** | **713** | Independent, containerized, and executable scenario snapshots with associated BDD artifacts, validation records, and ready-to-use execution commands. |
+| **GWT-Light** | **171** | A reduced subset of GWT-Verified with the same snapshot properties, selected to retain diversity across repositories, languages, and BDD scenario structures. |
 
 Validation refers to the project versions, environments, commands, and results recorded during dataset construction. Reproducing an execution requires the corresponding snapshots and dependencies.
 
@@ -36,7 +40,7 @@ The derived datasets organize information around scenario snapshots. Depending o
 - Gherkin feature content and scenario identification.
 - Associated step-definition files.
 - Related application-code files.
-- Snapshot references and execution commands.
+- Container configuration, snapshot references, and ready-to-use execution commands.
 - Validation results and selection metadata.
 
 The datasets cover Java, Node.js (JavaScript/TypeScript), and Ruby projects. Dataset sizes and language distributions should be reported together with the version and selection used in each study.
@@ -53,7 +57,7 @@ The dataset supplies the scenario inputs and reference artifacts. A baseline exe
 | `out/all_summary.json` | Aggregate statistics derived from those results. |
 | `out/baseline.csv` | Tabular export generated from `out/all.json`. |
 
-For reproducibility, identify the dataset version and exact snapshot selection alongside the baseline results. An experiment's selection size describes that experiment and may differ from other GWT-Light versions.
+The reference baseline uses all **171 snapshots** in the current GWT-Light version. For reproducibility, identify the dataset version and exact snapshot selection alongside the baseline results.
 
 ## Research uses
 
